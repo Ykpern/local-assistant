@@ -1,0 +1,32 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "knowledge": {
+        "python test": "Run python test_lexical_assistant.py",
+        "database sqlite": "Use sqlite3"
+      },
+      "questions": [
+        "python test",
+        "database sqlite",
+        "unrelated weather"
+      ],
+      "threshold": 0.5
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "knowledge": {
+        "python test": "Run python test_lexical_assistant.py",
+        "database sqlite": "Use sqlite3"
+      },
+      "questions": [
+        "python test",
+        "database sqlite",
+        "unrelated weather"
+      ],
+      "threshold": 0.5
+    }
+  }
+]

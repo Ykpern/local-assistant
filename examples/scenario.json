@@ -1,6 +1,6 @@
 {
   "knowledge": {
-    "python test": "Run python test_app.py",
+    "python test": "Run python test_lexical_assistant.py",
     "database sqlite": "Use sqlite3"
   },
   "questions": [
