@@ -8,20 +8,26 @@ A local knowledge assistant can answer only from the material it can retrieve. T
 
 The core assistant compares sets of query terms and known question keys. The workflow measures coverage based on a confidence threshold. The independent retrieval experiment weights matching terms using smoothed inverse document frequency and provides term contributions as an explanation for the selected answer.
 
+### Lexical retrieval and answer explanations
+
+The TF-IDF branch scores known keys by matching vocabulary; it returns an abstention when there is no positive match.
+
 ```mermaid
 flowchart TD
-    A["Knowledge mapping and questions"]
-    B["Retrieve by lexical overlap"]
-    C["Calculate TF-IDF contributions"]
-    D["Answers and abstention report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Knowledge entries"] --> B["Tokenize document keys"]
+    B --> C["Calculate inverse-document frequencies"]
+    D["Incoming question"] --> E["Tokenize query"]
+    E --> F["Calculate matched-term contributions per entry"]
+    C --> F
+    F --> G["Rank candidate entries"]
+    G --> H{"Positive matching score?"}
+    H -->|No| I["Return no answer"]
+    H -->|Yes| J["Retrieve supplied answer"]
+    J --> K["Include matched-term contributions"]
+    I --> L["Append response"]
+    K --> L
+    L --> M["Report responses and abstentions"]
 ```
-
-The two branches use the same input. `retrieval_explanations.py` contributes its own findings to the report assembled by `question_evaluation.py`, so the results can be inspected side by side.
 
 ## Getting started
 
