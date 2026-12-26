@@ -1,0 +1,12 @@
+{
+  "knowledge": {
+    "python test": "Run python test_app.py",
+    "database sqlite": "Use sqlite3"
+  },
+  "questions": [
+    "python test",
+    "database sqlite",
+    "unrelated weather"
+  ],
+  "threshold": 0.5
+}
